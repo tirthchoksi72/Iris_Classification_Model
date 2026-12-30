@@ -1,39 +1,51 @@
-# Flower Classifier Web App
+# Iris Flower Classification
 
-This is a simple web application built with Flask that uses a machine learning model to classify flowers based on their sepal and petal dimensions.
+> 📦 **Migrated from [@Tirthchoksi22](https://github.com/Tirthchoksi22/Iris_Classification_Model)**: this is my own project, moved here from my original GitHub account. I lost access to that account after losing its security credentials (2FA/recovery), so I've moved all my repositories to this new account, [@tirthchoksi72](https://github.com/tirthchoksi72). The full commit history is preserved, and you can compare it with the original repo.
 
-## Getting Started
 
-To run this application locally, follow these steps:
+A machine learning project that classifies iris flowers as **Setosa**, **Versicolor** or **Virginica** from four measurements: sepal length, sepal width, petal length and petal width. The trained model is served through a small Flask web app.
 
-1. Clone this repository to your local machine.
-2. Install the required Python packages using pip:
-    `pip install -r requirements.txt`
-3. Ensure you have a trained machine learning model saved as `saved_model.sav`.
-4. Run the Flask application:`python app.py`
-5. Open your web browser and navigate to [http://localhost:5000](http://localhost:5000) to access the application.
+## What's inside
 
-## Usage
+| File | Description |
+|---|---|
+| `Iris Classification.ipynb` | Exploration, visualisation and model training |
+| `Iris.csv` / `database.sqlite` | The Iris dataset |
+| `saved_model.sav` | The trained model, pickled |
+| `deploy.py` | The Flask app that serves predictions |
+| `templates/index.html` | The web form |
 
-Once the application is running, you can input the sepal and petal dimensions of a flower into the form fields and click the "Predict" button. The application will then display the predicted class of the flower based on the trained machine learning model.
+## The notebook
 
-## Dependencies
+1. Loads `Iris.csv` and drops the `Id` column.
+2. Explores the data: summary statistics, class counts and null checks.
+3. Visualises it with feature histograms, scatter plots coloured by species, and a correlation heatmap.
+4. Trains and compares three scikit-learn models:
+   - Logistic Regression
+   - K-Nearest Neighbours
+   - Decision Tree
+5. Saves the final model, the decision tree, to `saved_model.sav` with `pickle`.
 
-- Flask: Web framework for Python
-- scikit-learn: Machine learning library for Python
+## Run the web app
 
-## File Structure
+```bash
+git clone https://github.com/tirthchoksi72/Iris_Classification_Model.git
+cd Iris_Classification_Model
+pip install flask scikit-learn numpy
+python deploy.py
+```
 
-- `app.py`: Main Flask application file containing route definitions.
-- `templates/index.html`: HTML template for the web interface.
-- `saved_model.sav`: Pickled machine learning model for flower classification.
-- `requirements.txt`: List of Python dependencies.
+Open http://localhost:5000, enter the four measurements in cm, and click **Predict**.
 
-## Contributing
+> `requirements.txt` also pins `pywin32`, which only installs on Windows. On macOS or Linux, install the packages listed above instead.
 
-Contributions are welcome! If you find any issues or have suggestions for improvements, please feel free to open an issue or submit a pull request.
+## Tech stack
+
+- Python, pandas, NumPy
+- Matplotlib, Seaborn
+- scikit-learn
+- Flask
 
 ## License
 
-This project is licensed under the Apache License 2.0 - see the [LICENSE](LICENSE) file for details.
-       
+See [LICENSE](LICENSE).
